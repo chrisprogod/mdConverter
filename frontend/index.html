@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mdConverter</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 3rem auto; padding: 0 1rem; }
+    form { display: flex; gap: .75rem; align-items: center; }
+    progress { width: 100%; margin-top: 1.5rem; }
+    #status { color: #555; }
+    #status.error { color: #b00020; }
+    pre { background: #f5f5f5; padding: 1rem; overflow: auto; white-space: pre-wrap; max-height: 60vh; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <h1>mdConverter</h1>
+  <p>Upload a PDF, Word, PowerPoint or image file to convert it to Markdown.</p>
+
+  <form id="upload-form">
+    <input type="file" id="file" name="file" required
+           accept=".pdf,.doc,.docx,.odt,.ppt,.pptx,.odp,.png,.jpg,.jpeg,.webp">
+    <button type="submit" id="convert-btn">Convert</button>
+  </form>
+
+  <progress id="progress" max="100" hidden></progress>
+  <p id="status"></p>
+
+  <section id="result" hidden>
+    <a id="download" href="#">Download .md</a>
+    <pre id="markdown"></pre>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
